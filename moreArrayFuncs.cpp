@@ -10,7 +10,18 @@
 
 int indexOfMax(int *a, int size) {
   assert(size >= 1);
-  return -42; // STUB !!! Remove and replace with correct code
+  int max = a[0];
+  int index = 0;
+  for (int i = 1; i < size; i++){
+    if (a[i] == max){
+      return index;  
+    }
+    if (a[i] > max){
+      max = a[i];
+      index = i;
+    }
+  }
+  return index; 
 }
 
 // a: an array of ints.  size is how many ints in array
@@ -21,7 +32,18 @@ int indexOfMax(int *a, int size) {
 // You may assume size >= 1
 int indexOfMin(int *a, int size) {
   assert(size >= 1);
-  return -42; // STUB !!! Remove and replace with correct code
+  int min = a[0];
+  int index = 0;
+  for (int i = 1; i < size; i++){
+    if (a[i] == min){
+      return index;  
+    }
+    if (a[i] < min){
+      min = a[i];
+      index = i;
+    }
+  }
+  return index; 
 }
 
 // a: an array of ints.  size is how many ints in array
@@ -30,7 +52,13 @@ int indexOfMin(int *a, int size) {
 // You may assume size >= 1
 int largestValue(int *a, int size) {
   assert(size >= 1);
-  return -42; // STUB !!! Remove and replace with correct code
+  int lV = a[0];
+  for (int i = 0; i < size; i++){
+    if (a[i] > lV){
+      lV = a[i];
+    }
+  }
+  return lV;
 }
 
 // a: an array of ints.  size is how many ints in array
@@ -40,7 +68,13 @@ int largestValue(int *a, int size) {
 
 int smallestValue(int *a, int size) {
   assert(size >= 1);
-  return -42; // STUB !!! Remove and replace with correct code
+  int sV = a[0];
+  for (int i = 0; i < size; i++){
+    if (a[i] < sV){
+      sV = a[i];
+    }
+  }
+  return sV;
 }
 
 
@@ -49,7 +83,11 @@ int smallestValue(int *a, int size) {
 // size may be 0 in this case, or non-zero.
 
 int sum(int *a, int size) {
-  return -42; // STUB
+  int sum = 0;
+  for (int i = 0; i < size; i++){
+    sum += a[i];
+  }
+  return sum;
 }
 
 
@@ -60,7 +98,9 @@ int sum(int *a, int size) {
 // copy n elements from src to dest.
 
 void copyElements(int *dest, int *src, int n) {
-  // STUB: Fix this
+  for (int i = 0; i < n; i++){
+    dest[i] = src[i];
+  }
 }
 
 // dest is an array of int that has capacity at LEAST of size n
@@ -71,7 +111,14 @@ void copyElements(int *dest, int *src, int n) {
 // return the number of elements that were copied
 
 int copyOddOnly(int *dest, int *src, int n) {
-  return -42; // stub @@@ FIX THIS 
+  int count = 0;
+  for (int i = 0; i < n; i++){
+    if (src[i] % 2 != 0){
+      dest[count] = src[i];
+      count++;
+    }
+  } 
+  return count;
 }
 
 // a, b and product are all arrays of size n (or greater)
@@ -86,13 +133,17 @@ int copyOddOnly(int *dest, int *src, int n) {
 // product will be {3,10,21,36}.
 
 void multiplyPairwise(int *a, int *b, int *product, int n) {
-  // STUB; fix this
+  int prod = 0;
+  for (int i = 0; i < n; i++){
+    prod = a[i] * b[i];
+    product[i] = prod;
+  }
 }
 
 // len is the number of elements the array you create should contain
 // you should return a pointer to the new integer array of size len
 // with all of the elements in it set to 0
 int* createArray(int len) {
-  //STUB; fix this
-  return 0;
+  int* arr = new int[len];
+  return arr; 
 }
